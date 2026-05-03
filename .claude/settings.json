@@ -1,0 +1,12 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell($node = \"C:\\\\Program Files\\\\nodejs\\\\node.exe\"; cd \"c:\\\\Users\\\\jairo\\\\Desktop\\\\jessicas web\"; & $node screenshot.mjs http://localhost:3000#services services 2>&1)",
+      "PowerShell($gitPaths = @\\(\"C:\\\\Program Files\\\\Git\\\\cmd\\\\git.exe\",\"C:\\\\Program Files \\(x86\\)\\\\Git\\\\cmd\\\\git.exe\",\"$env:LOCALAPPDATA\\\\Programs\\\\Git\\\\cmd\\\\git.exe\"\\); foreach \\($p in $gitPaths\\) { if \\(Test-Path $p\\) { Write-Output \"Found: $p\" } })",
+      "Read(//c/Program Files/**)",
+      "Read(//c//**)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\Git\\\\cmd\"; git --version 2>&1)",
+      "PowerShell($env:PATH = $env:PATH + \";C:\\\\Program Files\\\\Git\\\\cmd\"; cd \"c:\\\\Users\\\\jairo\\\\Desktop\\\\jessicas web\"; git init; git add .; git status 2>&1)"
+    ]
+  }
+}

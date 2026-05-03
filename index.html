@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FBT — Faith-Based Trading · Services</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: { extend: { fontFamily: { sans: ['DM Sans', 'sans-serif'] } } }
+    }
+  </script>
+
+  <style>
+    /* ── tokens ─────────────────────────────── */
+    :root {
+      --hh: 72px;
+      --px: clamp(24px, 4vw, 60px);
+      --gap-section: clamp(80px, 10vw, 140px);
+    }
+
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: #000;
+      color: #fff;
+      -webkit-font-smoothing: antialiased;
+      letter-spacing: -0.02em;
+      overflow-x: hidden;
+    }
+
+    ::selection { background: #333; color: #fff; text-shadow: none; }
+
+    /* grain texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+      background-repeat: repeat;
+      background-size: 200px 200px;
+    }
+
+    /* ── typography ──────────────────────────── */
+    .t-jumbo {
+      font-size: clamp(2.4rem, 5.5vw, 5.5rem);
+      line-height: 1.04;
+      letter-spacing: -0.035em;
+      font-weight: 400;
+    }
+    .t-h2 {
+      font-size: clamp(2rem, 3.5vw, 3.75rem);
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      font-weight: 400;
+    }
+    .t-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.35);
+    }
+    .t-body {
+      font-size: clamp(0.9rem, 1.1vw, 1.05rem);
+      line-height: 1.72;
+      color: rgba(255,255,255,0.58);
+    }
+
+    /* ── header ──────────────────────────────── */
+    .site-header {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      height: var(--hh);
+      background: rgba(0,0,0,0.88);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 var(--px);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .nav-logo img {
+      height: 44px;
+      width: 44px;
+      object-fit: contain;
+      filter: invert(1);
+    }
+    .nav-logo span {
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+    .nav-links a {
+      font-size: 0.825rem;
+      color: rgba(255,255,255,0.55);
+      text-decoration: none;
+      transition: color 0.18s;
+    }
+    .nav-links a:hover { color: #fff; }
+    .nav-links a:focus-visible { outline: 1px solid rgba(255,255,255,0.4); outline-offset: 4px; border-radius: 2px; }
+
+    /* ── buttons ─────────────────────────────── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      letter-spacing: -0.015em;
+      border-radius: 999px;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+                  box-shadow 0.22s ease,
+                  background 0.18s ease,
+                  border-color 0.18s ease;
+    }
+    .btn-white {
+      background: #fff;
+      color: #000;
+      padding: 11px 24px;
+      font-size: 0.84rem;
+      font-weight: 500;
+      box-shadow: 0 4px 24px rgba(255,255,255,0.08), 0 1px 4px rgba(255,255,255,0.05);
+    }
+    .btn-white:hover {
+      transform: scale(1.04);
+      box-shadow: 0 8px 40px rgba(255,255,255,0.18), 0 2px 8px rgba(255,255,255,0.1);
+    }
+    .btn-white:focus-visible { outline: 2px solid rgba(255,255,255,0.6); outline-offset: 3px; }
+    .btn-white:active { transform: scale(0.98); }
+
+    .btn-outline {
+      background: transparent;
+      color: rgba(255,255,255,0.8);
+      padding: 10px 22px;
+      font-size: 0.82rem;
+      border: 1px solid rgba(255,255,255,0.22);
+    }
+    .btn-outline:hover {
+      border-color: rgba(255,255,255,0.7);
+      color: #fff;
+      background: rgba(255,255,255,0.04);
+    }
+    .btn-outline:focus-visible { outline: 1px solid rgba(255,255,255,0.5); outline-offset: 3px; }
+    .btn-outline:active { transform: scale(0.97); }
+
+    /* ── utils ───────────────────────────────── */
+    .hr { border: none; border-top: 1px solid rgba(255,255,255,0.09); }
+    .section-border { border-top: 1px solid rgba(255,255,255,0.09); }
+
+    .pill {
+      display: inline-block;
+      padding: 5px 14px;
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 999px;
+      font-size: 0.72rem;
+      letter-spacing: 0.04em;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ── image card ──────────────────────────── */
+    .img-card {
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0d0d0d;
+      position: relative;
+    }
+    .img-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .img-card .overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.08) 55%, transparent 100%);
+    }
+    .img-card .img-label {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+    }
+
+    /* ── service list ────────────────────────── */
+    .svc-item {
+      padding: 30px 36px;
+      background: #000;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.78);
+      transition: background 0.18s, color 0.18s;
+      cursor: default;
+    }
+    .svc-item:last-child { border-bottom: none; }
+    .svc-item:hover { background: rgba(255,255,255,0.03); color: #fff; }
+
+    /* ── checklist ───────────────────────────── */
+    .checklist { list-style: none; }
+    .checklist li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 15px 0;
+      border-top: 1px solid rgba(255,255,255,0.07);
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.58);
+      line-height: 1.5;
+    }
+    .checklist li:last-child { border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .checklist li .arr { color: rgba(255,255,255,0.22); flex-shrink: 0; }
+
+    /* ── testimonial ─────────────────────────── */
+    .testi-card {
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 10px;
+      padding: 30px 28px;
+      background: #050505;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.5), 0 1px 4px rgba(0,0,0,0.3);
+      transition: border-color 0.2s, transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .testi-card:hover { border-color: rgba(255,255,255,0.2); transform: translateY(-3px); }
+
+    /* ── marquee ─────────────────────────────── */
+    @keyframes marquee {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+    .marquee-inner {
+      display: flex;
+      width: max-content;
+      animation: marquee 28s linear infinite;
+    }
+    .marquee-inner:hover { animation-play-state: paused; }
+
+    /* ── layout ──────────────────────────────── */
+    .wrap { max-width: 1360px; margin: 0 auto; padding: 0 var(--px); }
+    .section-pad { padding: var(--gap-section) var(--px); }
+
+    /* ── hero radial glow ────────────────────── */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 10% 110%, rgba(255,255,255,0.03) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 90% -10%, rgba(255,255,255,0.025) 0%, transparent 65%),
+        radial-gradient(ellipse 70% 60% at 0% 100%, rgba(99,102,241,0.05) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 50% at 100% 0%, rgba(244,63,94,0.05) 0%, transparent 65%);
+      filter: blur(2px);
+    }
+
+    /* ── elegant shapes ─────────────────────── */
+    @keyframes shape-entry {
+      from {
+        opacity: 0;
+        transform: translateY(-150px) rotate(var(--rotate-start));
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(var(--rotate-end));
+      }
+    }
+    @keyframes shape-float {
+      0%, 100% { transform: translateY(0); }
+      50%       { transform: translateY(15px); }
+    }
+
+    .shape-wrap {
+      position: absolute;
+      animation: shape-entry 2.4s cubic-bezier(0.23, 0.86, 0.39, 0.96) var(--delay) both;
+    }
+    .shape-pill {
+      border-radius: 9999px;
+      border: 2px solid rgba(255,255,255,0.15);
+      box-shadow: 0 8px 32px 0 rgba(255,255,255,0.1);
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      position: relative;
+      animation: shape-float 12s ease-in-out calc(var(--delay) + 2.4s) infinite;
+    }
+    .shape-pill::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2), transparent 70%);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══ HEADER ══════════════════════════════════════════════════ -->
+  <header class="site-header">
+    <a href="#" class="nav-logo">
+      <img src="brand_assets/Image.jpeg" alt="FBT Logo">
+      <span>Faith-Based Trading</span>
+    </a>
+    <nav>
+      <ul class="nav-links">
+        <li><a href="#services">Services</a></li>
+        <li><a href="#work">Results</a></li>
+        <li><a href="#community">Community</a></li>
+        <li><a href="#about">About</a></li>
+        <li>
+          <a href="#join" class="btn btn-white" style="padding:8px 20px;font-size:0.78rem;">
+            Get Started →
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- ═══ HERO ════════════════════════════════════════════════════ -->
+  <section style="position:relative;min-height:100vh;padding-top:var(--hh);display:flex;flex-direction:column;justify-content:center;overflow:hidden;">
+    <div class="hero-bg"></div>
+
+    <!-- ── animated background shapes ── -->
+    <div style="position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden;">
+
+      <!-- indigo pill — left, upper-mid -->
+      <div class="shape-wrap" style="--delay:0.3s;--rotate-start:-3deg;--rotate-end:12deg;left:-10%;top:15%;">
+        <div class="shape-pill" style="width:600px;height:140px;background:linear-gradient(to right,rgba(99,102,241,0.15),transparent);"></div>
+      </div>
+
+      <!-- rose pill — right, lower -->
+      <div class="shape-wrap" style="--delay:0.5s;--rotate-start:-30deg;--rotate-end:-15deg;right:-5%;top:70%;">
+        <div class="shape-pill" style="width:500px;height:120px;background:linear-gradient(to right,rgba(244,63,94,0.15),transparent);"></div>
+      </div>
+
+      <!-- violet pill — left, bottom -->
+      <div class="shape-wrap" style="--delay:0.4s;--rotate-start:-23deg;--rotate-end:-8deg;left:5%;bottom:5%;">
+        <div class="shape-pill" style="width:300px;height:80px;background:linear-gradient(to right,rgba(139,92,246,0.15),transparent);"></div>
+      </div>
+
+      <!-- amber pill — right, top -->
+      <div class="shape-wrap" style="--delay:0.6s;--rotate-start:5deg;--rotate-end:20deg;right:15%;top:10%;">
+        <div class="shape-pill" style="width:200px;height:60px;background:linear-gradient(to right,rgba(245,158,11,0.15),transparent);"></div>
+      </div>
+
+      <!-- cyan pill — left-center, top -->
+      <div class="shape-wrap" style="--delay:0.7s;--rotate-start:-40deg;--rotate-end:-25deg;left:20%;top:5%;">
+        <div class="shape-pill" style="width:150px;height:40px;background:linear-gradient(to right,rgba(6,182,212,0.15),transparent);"></div>
+      </div>
+
+    </div>
+
+    <div class="wrap" style="position:relative;z-index:1;padding-top:80px;padding-bottom:80px;">
+
+      <div style="display:flex;align-items:center;gap:18px;margin-bottom:52px;">
+        <img src="brand_assets/Image.jpeg" alt="FBT" style="height:72px;width:72px;object-fit:contain;filter:invert(1);opacity:0.92;">
+        <div>
+          <span class="pill">Faith-Based Trading Community</span>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1.1fr 0.9fr;gap:clamp(40px,6vw,120px);align-items:flex-end;">
+        <h1 class="t-jumbo">
+          As a trading community, we're grounded&nbsp;by a faith&#8209;based perspective.
+        </h1>
+        <div style="padding-bottom:6px;">
+          <p class="t-body" style="max-width:400px;margin-bottom:36px;">
+            We combine faith-driven values with data-backed trading strategies — building a community that grows together, not just in wealth but in wisdom.
+          </p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px;">
+            <a href="#services" class="btn btn-white">Explore services</a>
+            <a href="#community" class="btn btn-outline">Our community →</a>
+          </div>
+        </div>
+      </div>
+
+      <hr class="hr" style="margin-top:80px;">
+      <div style="padding-top:28px;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;">
+        <div>
+          <div style="font-size:clamp(1.5rem,2.5vw,2.25rem);font-weight:400;letter-spacing:-0.04em;line-height:1;">500+</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.38);margin-top:6px;">Community members</div>
+        </div>
+        <div>
+          <div style="font-size:clamp(1.5rem,2.5vw,2.25rem);font-weight:400;letter-spacing:-0.04em;line-height:1;">94%</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.38);margin-top:6px;">Signal accuracy</div>
+        </div>
+        <div>
+          <div style="font-size:clamp(1.5rem,2.5vw,2.25rem);font-weight:400;letter-spacing:-0.04em;line-height:1;">5yr+</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.38);margin-top:6px;">Trading experience</div>
+        </div>
+        <div>
+          <div style="font-size:clamp(1.5rem,2.5vw,2.25rem);font-weight:400;letter-spacing:-0.04em;line-height:1;">Faith&#8209;first</div>
+          <div style="font-size:0.75rem;color:rgba(255,255,255,0.38);margin-top:6px;">Our approach</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══ MARQUEE ════════════════════════════════════════════════ -->
+  <div style="border-top:1px solid rgba(255,255,255,0.09);border-bottom:1px solid rgba(255,255,255,0.09);padding:18px 0;overflow:hidden;">
+    <div class="marquee-inner">
+      <div style="display:flex;align-items:center;gap:0;white-space:nowrap;">
+        <span style="padding:0 36px;" class="t-label">Trading Education</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Premium Signals</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Community Access</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">1-on-1 Mentorship</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Risk Management</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Market Analysis</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Forex &amp; Crypto</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Accountability Groups</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:0;white-space:nowrap;" aria-hidden="true">
+        <span style="padding:0 36px;" class="t-label">Trading Education</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Premium Signals</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Community Access</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">1-on-1 Mentorship</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Risk Management</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Market Analysis</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Forex &amp; Crypto</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+        <span style="padding:0 36px;" class="t-label">Accountability Groups</span>
+        <span style="color:rgba(255,255,255,0.15);font-size:1.2rem;">·</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══ SERVICES OVERVIEW ════════════════════════════════════════ -->
+  <section id="services" class="section-pad">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 3fr;gap:clamp(40px,6vw,100px);">
+
+        <div>
+          <p class="t-label" style="margin-bottom:16px;">/ Our Services</p>
+          <p class="t-body" style="font-size:0.875rem;max-width:280px;">
+            Every service is built on integrity, discipline, and growth — principles rooted in faith and tested in real markets.
+          </p>
+        </div>
+
+        <div style="border:1px solid rgba(255,255,255,0.09);border-radius:4px;overflow:hidden;">
+          <div style="display:grid;grid-template-columns:1fr 1fr;">
+            <div class="svc-item">Trading Education</div>
+            <div class="svc-item" style="border-left:1px solid rgba(255,255,255,0.07);">Premium Signals</div>
+            <div class="svc-item">Community Access</div>
+            <div class="svc-item" style="border-left:1px solid rgba(255,255,255,0.07);">1-on-1 Mentorship</div>
+            <div class="svc-item">Risk Management</div>
+            <div class="svc-item" style="border-left:1px solid rgba(255,255,255,0.07);">Market Analysis</div>
+            <div class="svc-item" style="border-bottom:none;">Forex &amp; Crypto</div>
+            <div class="svc-item" style="border-left:1px solid rgba(255,255,255,0.07);border-bottom:none;">Accountability Groups</div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SERVICE 01: EDUCATION ════════════════════════════════════ -->
+  <section class="section-pad section-border">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:start;">
+
+        <div>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:44px;">
+            <span style="font-size:0.72rem;color:rgba(255,255,255,0.3);letter-spacing:0.06em;">01</span>
+            <div style="flex:1;height:1px;background:rgba(255,255,255,0.09);"></div>
+          </div>
+          <h2 class="t-h2" style="margin-bottom:22px;">Education</h2>
+          <p class="t-body" style="margin-bottom:40px;max-width:400px;">
+            This isn't a course you take alone — it's a journey we take together. We walk alongside each other through the charts, sharing knowledge, asking questions, and building understanding as a community rooted in faith.
+          </p>
+          <ul class="checklist" style="margin-bottom:48px;">
+            <li><span class="arr">→</span> Technical Analysis Foundations</li>
+            <li><span class="arr">→</span> Chart Reading &amp; Pattern Recognition</li>
+            <li><span class="arr">→</span> Risk &amp; Capital Management</li>
+            <li><span class="arr">→</span> Psychology of Trading</li>
+          </ul>
+          <a href="#join" class="btn btn-white">Start learning →</a>
+        </div>
+
+        <div class="img-card" style="aspect-ratio:4/3;">
+          <img src="add/Screenshot 2026-05-02 232255.png" alt="Education Platform">
+          <div class="overlay"></div>
+          <div class="img-label"><span class="pill" style="background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);">Trading Courses</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SERVICE 02: COMMUNITY ════════════════════════════════════ -->
+  <section id="community" class="section-pad section-border">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:start;">
+
+        <div class="img-card" style="aspect-ratio:4/3;">
+          <img src="add/Screenshot 2026-05-02 230130.png" alt="Community Hub">
+          <div class="overlay"></div>
+          <div class="img-label"><span class="pill" style="background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);">Live Community</span></div>
+        </div>
+
+        <div>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:44px;">
+            <span style="font-size:0.72rem;color:rgba(255,255,255,0.3);letter-spacing:0.06em;">02</span>
+            <div style="flex:1;height:1px;background:rgba(255,255,255,0.09);"></div>
+          </div>
+          <h2 class="t-h2" style="margin-bottom:22px;">Community</h2>
+          <p class="t-body" style="margin-bottom:40px;max-width:400px;">
+            Join a growing network of faith-driven traders who hold each other accountable. Share insights, celebrate wins, and grow spiritually and financially — together.
+          </p>
+          <ul class="checklist" style="margin-bottom:48px;">
+            <li><span class="arr">→</span> Private Discord &amp; Telegram Groups</li>
+            <li><span class="arr">→</span> Weekly Live Trading Sessions</li>
+            <li><span class="arr">→</span> Prayer &amp; Accountability Circles</li>
+            <li><span class="arr">→</span> Peer-to-Peer Trade Reviews</li>
+          </ul>
+          <a href="#join" class="btn btn-white">Join the community →</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ SERVICE 03: PREMIUM SIGNALS ═════════════════════════════ -->
+  <section class="section-pad section-border">
+    <div class="wrap">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:clamp(40px,6vw,100px);align-items:start;">
+
+        <div>
+          <div style="display:flex;align-items:center;gap:16px;margin-bottom:44px;">
+            <span style="font-size:0.72rem;color:rgba(255,255,255,0.3);letter-spacing:0.06em;">03</span>
+            <div style="flex:1;height:1px;background:rgba(255,255,255,0.09);"></div>
+          </div>
+          <h2 class="t-h2" style="margin-bottom:22px;">Premium Signals</h2>
+          <p class="t-body" style="margin-bottom:40px;max-width:400px;">
+            Receive real-time, analyst-verified trade signals across Forex and crypto markets. Built on transparent methodology — every signal comes with full context, not just a number.
+          </p>
+          <ul class="checklist" style="margin-bottom:48px;">
+            <li><span class="arr">→</span> Real-Time Forex &amp; Crypto Signals</li>
+            <li><span class="arr">→</span> Entry, Stop Loss &amp; Take Profit Levels</li>
+            <li><span class="arr">→</span> Full Trade Rationale Included</li>
+            <li><span class="arr">→</span> Performance Transparency Reports</li>
+          </ul>
+          <a href="#join" class="btn btn-white">Get premium access →</a>
+        </div>
+
+        <div class="img-card" style="aspect-ratio:4/3;">
+          <img src="add/Screenshot 2026-05-02 221923.png" alt="Live Signals Dashboard">
+          <div class="overlay"></div>
+          <div class="img-label"><span class="pill" style="background:rgba(0,0,0,0.55);backdrop-filter:blur(10px);">Live Signals</span></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ TESTIMONIALS ════════════════════════════════════════════ -->
+  <section id="work" class="section-pad section-border">
+    <div class="wrap">
+      <p class="t-label" style="margin-bottom:56px;">/ What Members Say</p>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:20px;">
+
+        <div class="testi-card">
+          <p class="t-body" style="font-size:0.9rem;margin-bottom:28px;">
+            "FBT changed the way I approach the markets. It's not just about profits — it's about discipline, patience, and growing with a community that lifts you up."
+          </p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:38px;height:38px;border-radius:50%;overflow:hidden;background:#1a1a1a;flex-shrink:0;">
+              <img src="https://placehold.co/38x38/1a1a1a/333" alt="Marcus T." style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:500;">Marcus T.</div>
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.35);">Member since 2023</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <p class="t-body" style="font-size:0.9rem;margin-bottom:28px;">
+            "The signals are incredibly well-explained. I finally understand why I'm taking a trade, not just copying someone else's calls."
+          </p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:38px;height:38px;border-radius:50%;overflow:hidden;background:#1a1a1a;flex-shrink:0;">
+              <img src="https://placehold.co/38x38/1a1a1a/333" alt="Priya M." style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:500;">Priya M.</div>
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.35);">Member since 2024</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testi-card">
+          <p class="t-body" style="font-size:0.9rem;margin-bottom:28px;">
+            "Having a community that prays together and trades together is something I've never found anywhere else. This is my trading home."
+          </p>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <div style="width:38px;height:38px;border-radius:50%;overflow:hidden;background:#1a1a1a;flex-shrink:0;">
+              <img src="https://placehold.co/38x38/1a1a1a/333" alt="David K." style="width:100%;height:100%;object-fit:cover;">
+            </div>
+            <div>
+              <div style="font-size:0.82rem;font-weight:500;">David K.</div>
+              <div style="font-size:0.72rem;color:rgba(255,255,255,0.35);">Member since 2022</div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CTA ══════════════════════════════════════════════════════ -->
+  <section id="join" class="section-pad section-border" style="text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 80%, rgba(255,255,255,0.025) 0%, transparent 70%);"></div>
+    <div class="wrap" style="position:relative;z-index:1;">
+      <div style="margin-bottom:36px;">
+        <img src="brand_assets/Image.jpeg" alt="FBT" style="height:110px;width:110px;object-fit:contain;filter:invert(1);opacity:0.88;margin:0 auto;display:block;">
+      </div>
+      <p class="t-label" style="margin-bottom:24px;">/ Ready to start?</p>
+      <h2 class="t-jumbo" style="max-width:760px;margin:0 auto 44px;">
+        Trade with purpose.<br>Grow with faith.
+      </h2>
+      <div style="display:flex;justify-content:center;flex-wrap:wrap;gap:14px;">
+        <a href="https://discord.gg/s8gB7Mrw" target="_blank" rel="noopener noreferrer" class="btn btn-white" style="padding:15px 36px;font-size:0.9rem;">Join FBT today →</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ FOOTER ═══════════════════════════════════════════════════ -->
+  <footer class="section-border" style="padding:60px var(--px);">
+    <div class="wrap" style="padding:0;">
+      <div style="display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:40px;margin-bottom:56px;">
+
+        <div>
+          <a href="#" class="nav-logo" style="margin-bottom:16px;">
+            <img src="brand_assets/Image.jpeg" alt="FBT Logo" style="height:52px;width:52px;">
+            <span style="font-size:0.68rem;">Faith-Based Trading</span>
+          </a>
+          <p style="font-size:0.8rem;color:rgba(255,255,255,0.32);line-height:1.65;max-width:210px;margin-top:12px;">
+            Faith-Based Trading — building wealth through wisdom, discipline, and community.
+          </p>
+        </div>
+
+        <div>
+          <p class="t-label" style="margin-bottom:16px;">Services</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+            <li><a href="#services" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Education</a></li>
+            <li><a href="#community" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Community</a></li>
+            <li><a href="#services" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Premium Signals</a></li>
+            <li><a href="#services" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Mentorship</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="t-label" style="margin-bottom:16px;">Company</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+            <li><a href="#" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">About</a></li>
+            <li><a href="#work" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Results</a></li>
+            <li><a href="#" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Blog</a></li>
+            <li><a href="#join" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <p class="t-label" style="margin-bottom:16px;">Connect</p>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px;">
+            <li><a href="#" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Instagram</a></li>
+            <li><a href="#" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">YouTube</a></li>
+            <li><a href="#" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Discord</a></li>
+            <li><a href="#" style="font-size:0.84rem;color:rgba(255,255,255,0.48);text-decoration:none;transition:color 0.18s;" onmouseover="this.style.color='#fff'" onmouseout="this.style.color='rgba(255,255,255,0.48)'">Telegram</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <hr class="hr">
+      <div style="padding-top:22px;display:flex;justify-content:space-between;align-items:center;">
+        <p style="font-size:0.73rem;color:rgba(255,255,255,0.22);">© 2025 Faith-Based Trading. All rights reserved.</p>
+        <p style="font-size:0.73rem;color:rgba(255,255,255,0.22);">Trade responsibly.</p>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
